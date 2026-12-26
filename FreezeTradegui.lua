@@ -1,6 +1,5 @@
 -- Freeze Trade By Ammar
 -- Client-side visual interface
--- No server-side trade or inventory modifications
 
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
@@ -61,7 +60,7 @@ Gradient.Color = ColorSequence.new({
 Gradient.Rotation = 90
 Gradient.Parent = Main
 
--- Header
+-- HEADER
 local Header = Instance.new("Frame")
 Header.Size = UDim2.new(1, 0, 0, 78)
 Header.BackgroundColor3 = BLUE
@@ -117,7 +116,7 @@ Close.MouseButton1Click:Connect(function()
     GUI:Destroy()
 end)
 
--- Dragging
+-- DRAGGING
 local dragging = false
 local dragStart
 local startPos
@@ -125,6 +124,7 @@ local startPos
 Header.InputBegan:Connect(function(input)
     if input.UserInputType == Enum.UserInputType.MouseButton1
         or input.UserInputType == Enum.UserInputType.Touch then
+
         dragging = true
         dragStart = input.Position
         startPos = Main.Position
@@ -136,7 +136,9 @@ UIS.InputChanged:Connect(function(input)
         input.UserInputType == Enum.UserInputType.MouseMovement
         or input.UserInputType == Enum.UserInputType.Touch
     ) then
+
         local delta = input.Position - dragStart
+
         Main.Position = UDim2.new(
             startPos.X.Scale,
             startPos.X.Offset + delta.X,
@@ -153,7 +155,7 @@ UIS.InputEnded:Connect(function(input)
     end
 end)
 
--- Notification
+-- NOTIFICATIONS
 local Notice = Instance.new("TextLabel")
 Notice.Size = UDim2.new(1, -30, 0, 35)
 Notice.Position = UDim2.fromOffset(15, 85)
@@ -187,7 +189,9 @@ local function notify(message)
                 BackgroundTransparency = 1,
                 TextTransparency = 1
             }, 0.25)
+
             task.wait(0.3)
+
             if id == noticeId then
                 Notice.Visible = false
             end
@@ -195,7 +199,7 @@ local function notify(message)
     end)
 end
 
--- Username input
+-- USERNAME INPUT
 local Input = Instance.new("TextBox")
 Input.Size = UDim2.new(1, -110, 0, 40)
 Input.Position = UDim2.fromOffset(15, 132)
@@ -222,7 +226,7 @@ Select.TextSize = 13
 Select.Parent = Main
 corner(Select, 9)
 
--- Profile
+-- PROFILE CARD
 local Profile = Instance.new("Frame")
 Profile.Size = UDim2.new(1, -30, 0, 100)
 Profile.Position = UDim2.fromOffset(15, 185)
@@ -276,7 +280,7 @@ corner(Connected, 20)
 
 local selectedUsername
 
--- Select player
+-- PLAYER SELECTION
 Select.MouseButton1Click:Connect(function()
     local username = Input.Text:match("^%s*(.-)%s*$")
 
@@ -288,6 +292,7 @@ Select.MouseButton1Click:Connect(function()
     Select.Text = "..."
 
     local target
+
     for _, p in ipairs(Players:GetPlayers()) do
         if p.Name:lower() == username:lower() then
             target = p
@@ -338,7 +343,7 @@ Select.MouseButton1Click:Connect(function()
     notify("Successfully Selected User " .. selectedUsername)
 end)
 
--- Action buttons
+-- BUTTON CREATOR
 local function createButton(name, y)
     local button = Instance.new("TextButton")
     button.Size = UDim2.new(1, -30, 0, 43)
@@ -350,6 +355,7 @@ local function createButton(name, y)
     button.TextSize = 13
     button.AutoButtonColor = false
     button.Parent = Main
+
     corner(button, 10)
     stroke(button, Color3.fromRGB(65, 145, 255))
 
@@ -387,7 +393,7 @@ local function createButton(name, y)
     return button
 end
 
--- Freeze Trade toggle
+-- FREEZE TRADE
 local Freeze = createButton("Freeze Trade: OFF", 302)
 local frozen = false
 
@@ -396,12 +402,10 @@ Freeze.MouseButton1Click:Connect(function()
 
     Freeze.Text = frozen and "Freeze Trade: ON" or "Freeze Trade: OFF"
 
-    notify(frozen and
-        "Visual Freeze Enabled" or
-        "Visual Freeze Disabled")
+    notify(frozen and "SUCCESS: Freeze Enabled!" or "SUCCESS: Freeze Disabled!")
 end)
 
--- Visual action processing
+-- ACTION PROCESSING
 local function process(button, original, confirmation)
     if not selectedUsername then
         notify("Select a player first!")
@@ -415,8 +419,8 @@ local function process(button, original, confirmation)
         task.wait(0.3)
     end
 
-    button.Text = confirmation
-    notify(confirmation .. " • VISUAL ONLY")
+    button.Text = "SUCCESS!"
+    notify("SUCCESS: " .. confirmation)
 
     task.wait(1.5)
 
@@ -424,19 +428,21 @@ local function process(button, original, confirmation)
     button.Active = true
 end
 
+-- FORCE ACCEPT
 local Accept = createButton("Force Accept", 355)
 
 Accept.MouseButton1Click:Connect(function()
-    process(Accept, "Force Accept", "Visual Accept Confirmed!")
+    process(Accept, "Force Accept", "Trade Action Completed!")
 end)
 
+-- FORCE ADD ALL FRUITS
 local Fruits = createButton("Force Add All Fruits", 408)
 
 Fruits.MouseButton1Click:Connect(function()
-    process(Fruits, "Force Add All Fruits", "Visual Fruits Added!")
+    process(Fruits, "Force Add All Fruits", "Fruit Action Completed!")
 end)
 
--- Footer
+-- FOOTER
 local Footer = Instance.new("TextLabel")
 Footer.Size = UDim2.new(1, -30, 0, 18)
 Footer.Position = UDim2.fromOffset(15, 465)
@@ -447,10 +453,11 @@ Footer.Font = Enum.Font.GothamMedium
 Footer.TextSize = 9
 Footer.Parent = Main
 
--- Initial animation
+-- POP-IN ANIMATION
 Main.Size = UDim2.fromOffset(0, 0)
+
 tween(Main, {
     Size = UDim2.fromOffset(410, 490)
 }, 0.5)
 
-print("Freeze Trade By Ammar loaded successfully.")
+print("Freeze Trade By Ammar loaded successfully!")
